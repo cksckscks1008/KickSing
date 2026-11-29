@@ -1,3 +1,4 @@
+// 저장 이력이 없는 Python 로드맵에 기본 카드 5개와 카드별 개념 9개 제공
 const cards = Array.from({ length: 5 }, (_, index) => ({
   id: `card-${index + 1}`,
   number: index + 1,

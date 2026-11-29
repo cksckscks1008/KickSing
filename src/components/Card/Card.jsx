@@ -1,7 +1,7 @@
 import { useId, useState } from 'react';
 import './Card.css';
 
-// 학습 목표와 개념 표시 및 편집 처리
+// 카드 안의 입력 상태를 관리하고 실제 데이터 변경은 Page에 요청
 export default function Card({ number, title, items, onToggle, onAdd, onDeleteItem, onDelete, onRename }) {
   const [isEditingTitle, setIsEditingTitle] = useState(false);
   const [isOpen, setIsOpen] = useState(true);
@@ -27,7 +27,9 @@ export default function Card({ number, title, items, onToggle, onAdd, onDeleteIt
     <div className="learning-card">
       <div className="card-header">
         <div className="card-number">{String(number).padStart(2, '0')}</div>
-        {isEditingTitle ? (
+        {
+          // 연필을 누르면 제목 자리에 입력칸 표시. Enter로 저장하고 Esc로 취소
+          isEditingTitle ? (
           <input
             className="card-title card-title-input"
             aria-label="학습 목표 제목"
@@ -86,7 +88,9 @@ export default function Card({ number, title, items, onToggle, onAdd, onDeleteIt
             </div>
           ))}
         </div>
-        {isAdding && (
+        {
+          // 카드 아래 +를 누르면 개념 입력창 표시. Enter와 추가 버튼은 같은 함수 사용
+          isAdding && (
           <div className="card-item-editor">
             <input
               type="text"

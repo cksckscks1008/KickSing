@@ -2,6 +2,7 @@ import './Progress.css';
 
 // 학습 개념 수와 완료율 표시
 export default function Progress({ conceptCount, total, completed, icon }) {
+  // 전체 개념이 0개면 0%, 나머지는 완료 비율을 반올림해 막대와 숫자에 사용
   const percentage =
     total > 0 ? Math.min(100, Math.round((completed / total) * 100)) : 0;
 

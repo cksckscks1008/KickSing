@@ -1,6 +1,7 @@
 import ThemeToggle from '../ThemeToggle/ThemeToggle';
 import './Navbar.css';
 
+// 왼쪽부터 표시할 언어 메뉴와 아이콘 파일 지정
 const menus = [
   { id: 1, language: 'C', icon: 'c.svg' },
   { id: 2, language: 'Java', icon: 'java.svg' },
@@ -9,7 +10,7 @@ const menus = [
   { id: 5, language: 'Flutter', icon: 'flutter.png' },
 ];
 
-// 학습 메뉴와 테마 전환 버튼 표시
+// 언어별 이동 링크를 만들고 현재 메뉴에 선택 표시
 export default function Navbar({ language: activeLanguage }) {
   return (
     <nav className="navbar" aria-label="상단 네비게이션">

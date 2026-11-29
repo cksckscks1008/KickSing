@@ -16,6 +16,7 @@ function loadTheme() {
 export default function ThemeToggle() {
   const [isDark, setIsDark] = useState(loadTheme);
 
+  // 선택한 테마를 HTML에 적용하고 새로고침 후에도 쓰도록 저장
   useEffect(() => {
     const theme = isDark ? "dark" : "light";
     document.documentElement.dataset.theme = theme;

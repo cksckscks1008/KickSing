@@ -1,6 +1,6 @@
 import './AddGoal.css';
 
-// 학습 목표 추가 버튼 표시
+// 버튼을 누르면 Page에서 받은 새 카드 추가 함수 호출
 export default function AddGoal({ onAdd }) {
   return (
     <button type="button" className="add-goal" onClick={onAdd}>

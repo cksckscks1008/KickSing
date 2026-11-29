@@ -22,12 +22,14 @@ function loadCards(storageKey, fallbackCards) {
 
 // 학습 카드 목록과 전체 진행 상태 관리
 export default function Page({ language, name, icon }) {
+  // 기존 Python 기록의 저장 이름을 유지하고 나머지는 언어별로 구분
   const isPython = language === "python";
   const storageKey = isPython ? "charsing-cards" : `charsing-cards-${language}`;
   const [cards, setCards] = useState(() =>
     loadCards(storageKey, isPython ? initCards : []),
   );
 
+  // 카드가 바뀔 때마다 현재 언어의 목록 저장
   useEffect(() => {
     try {
       localStorage.setItem(storageKey, JSON.stringify(cards));
@@ -36,11 +38,12 @@ export default function Page({ language, name, icon }) {
     }
   }, [cards, storageKey]);
 
+  // 모든 카드의 개념을 모아 전체 진행 현황에 필요한 개수 계산
   const allItems = cards.flatMap((card) => card.items);
   const total = allItems.length;
   const completed = allItems.filter((item) => item.completed).length;
 
-  // 목록 끝에 빈 학습 목표 카드 추가
+  // 상단 ‘나의 학습 목표 추가’ 버튼으로 빈 카드 추가
   function addGoal() {
     const id = crypto.randomUUID();
 
@@ -73,7 +76,7 @@ export default function Page({ language, name, icon }) {
     );
   }
 
-  // 지정한 카드에 미완료 학습 개념 추가
+  // 카드 안에서 입력한 개념을 해당 카드에 미완료 상태로 추가
   function addItem(cardId, title) {
     const trimmedTitle = title.trim();
     if (!trimmedTitle) return;
