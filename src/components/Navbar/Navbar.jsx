@@ -6,7 +6,7 @@ const menus = [
   { id: 2, language: 'Java', icon: 'java.svg' },
   { id: 3, language: 'Python', icon: 'python-logo.svg' },
   { id: 4, language: 'JavaScript', icon: 'js.svg' },
-  { id: 5, language: 'Python', icon: 'python-logo.svg' },
+  { id: 5, language: 'Flutter', icon: 'flutter.png' },
 ];
 
 // 학습 메뉴와 테마 전환 버튼 표시
@@ -25,7 +25,7 @@ export default function Navbar({ language: activeLanguage }) {
               href={`#${language.toLowerCase()}`}
               className="navbar-block"
               aria-label={`${language} 학습 메뉴 ${id}`}
-              aria-current={activeLanguage === language.toLowerCase() && id !== 5 ? 'page' : undefined}
+              aria-current={activeLanguage === language.toLowerCase() ? 'page' : undefined}
             >
               <img src={`/images/${icon}`} alt="" />
             </a>

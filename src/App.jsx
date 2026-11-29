@@ -7,6 +7,7 @@ const languages = {
   java: { name: "Java", icon: "java.svg" },
   python: { name: "Python", icon: "python-logo.svg" },
   javascript: { name: "JavaScript", icon: "js.svg" },
+  flutter: { name: "Flutter", icon: "flutter.png" },
 };
 
 function getLanguage() {
